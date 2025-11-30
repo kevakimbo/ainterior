@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Tarification Ainterior Pro - Plans professionnels pour entreprises et architectes.">
+    <title>Tarification - Ainterior Pro</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .pricing-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            padding: 0.5rem;
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            max-width: 300px;
+            margin-left: auto;
+            margin-right: auto;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .pricing-toggle-btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border-radius: var(--radius-md);
+            transition: all var(--transition-fast);
+        }
+
+        .pricing-toggle-btn.active {
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+        }
+
+        .pricing-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            transition: all var(--transition-base);
+        }
+
+        .pricing-card:hover {
+            border-color: var(--border-strong);
+            transform: translateY(-4px);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--accent-primary);
+            position: relative;
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -12px;
+            right: 2rem;
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+            padding: 0.4rem 1rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .pricing-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-price {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        .pricing-price-small {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .pricing-period {
+            color: var(--text-tertiary);
+            font-size: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .pricing-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .pricing-feature-icon {
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            font-size: 0.7rem;
+            margin-top: 0.1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Ainterior Pro</a>
+
+            <button class="nav-toggle" aria-label="Toggle navigation">
+                <span>☰</span>
+            </button>
+
+            <ul class="nav-links">
+                <li><a href="index.html#features" class="nav-link">Fonctionnalités</a></li>
+                <li><a href="transform.html" class="nav-link">Transformer</a></li>
+                <li><a href="pricing.html" class="nav-link active">Tarification</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+                <li><a href="#" class="nav-cta">Démarrer →</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main style="padding-top: 6rem; min-height: 100vh;">
+        <div class="container">
+            <div class="text-center mb-xl fade-in">
+                <h1>Tarification Professionnelle</h1>
+                <p style="max-width: 700px; margin: 1rem auto 0; font-size: 1.1rem;">
+                    Des plans adaptés à chaque taille d'entreprise, du studio indépendant à la grande agence.
+                </p>
+            </div>
+
+            <!-- Pricing Toggle -->
+            <div class="pricing-toggle fade-in">
+                <button class="pricing-toggle-btn active" id="monthlyBtn">Mensuel</button>
+                <button class="pricing-toggle-btn" id="annualBtn">Annuel <span
+                        style="color: #10B981; font-size: 0.85rem;">-20%</span></button>
+            </div>
+
+            <!-- Pricing Grid -->
+            <div class="grid grid-3 z-1 relative">
+                <!-- Starter Plan -->
+                <div class="pricing-card fade-in">
+                    <div class="pricing-name">Starter</div>
+                    <div class="pricing-price">
+                        <span class="pricing-amount">99</span>
+                        <span class="pricing-price-small">€</span>
+                    </div>
+                    <div class="pricing-period">par mois</div>
+
+                    <ul class="pricing-features">
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-icon">✓</span>
+                            <span><strong>100 transformations</strong> par mois</span>
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-icon">✓</span>
+                            <span>Résolution standard (1920x1080)</span>
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-icon">✓</span>
+                            <span>35+ styles de design</span>
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-icon">✓</span>
+                            <span>Support email (48h)</span>
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-icon">✓</span>
+                            <span>Téléchargements illimités</span>
+                        </li>
+                    </ul>
+
+                    <button class="btn btn-secondary" style="width: 100%;">
+                        Commencer
+                    </button>
+                </div>
+
+                <!-- Business Plan (Featured) -->
+                <div class="pricing-card featured fade-in" style="animation-delay: 0.1s;">
+                    <div class="pricing-badge">POPULAIRE</div>
+
+                    <div class="pricing-name">Business</div>
+                    <div class="pricing-price">
+                        <span class="pricing-amount">299</span>
+                        <span class="pricing-price-small">€</span>
+                    </div>
+                    <div class="pricing-period">par mois</div>
+
+                    <ul class="pricing-features">
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-icon">✓</span>
+                            <span><strong>500 transformations</strong> par mois</span>
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-icon">✓</span>
+                            <span>Résolution haute qualité (4K)</span>
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-icon">✓</span>
+                            <span>35+ styles de design</span>
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-icon">✓</span>
+                            <span>Support prioritaire (24h)</span>
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-icon">✓</span>
+                            <span>Rapports personnalisés</span>
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-icon">✓</span>
+                            <span>3 comptes utilisateurs</span>
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-icon">✓</span>
+                            <span>Watermark personnalisé</span>
+                        </li>
+                    </ul>
+
+                    <button class="btn btn-primary" style="width: 100%;">
+                        Commencer
+                    </button>
+                </div>
+
+                <!-- Enterprise Plan -->
+                <div class="pricing-card fade-in" style="animation-delay: 0.2s;">
+                    <div class="pricing-name">Enterprise</div>
+                    <div class="pricing-price">
+                        <span style="font-size: 2rem;">Sur devis</span>
+                    </div>
+                    <div class="pricing-period">personnalisé</div>
+
+                    <ul class="pricing-features">
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-icon">✓</span>
+                            <span><strong>Transformations illimitées</strong></span>
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-icon">✓</span>
+                            <span>Résolution 8K disponible</span>
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-icon">✓</span>
+                            <span>Styles personnalisés sur demande</span>
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-icon">✓</span>
+                            <span>Support dédié 24/7</span>
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-icon">✓</span>
+                            <span>Accès API complet</span>
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-icon">✓</span>
+                            <span>Utilisateurs illimités</span>
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-icon">✓</span>
+                            <span>Formation sur mesure</span>
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-icon">✓</span>
+                            <span>SLA garanti</span>
+                        </li>
+                    </ul>
+
+                    <button class="btn btn-secondary" style="width: 100%;">
+                        Nous contacter
+                    </button>
+                </div>
+            </div>
+
+            <!-- FAQ -->
+            <div class="section" style="margin-top: 4rem;">
+                <div class="text-center mb-xl fade-in">
+                    <h2>Questions Fréquentes</h2>
+                </div>
+
+                <div class="grid grid-2 z-1 relative">
+                    <div class="card fade-in">
+                        <h3 style="margin-bottom: 1rem; font-size: 1.2rem;">Puis-je changer de plan ?</h3>
+                        <p>
+                            Oui, vous pouvez passer à un plan supérieur ou inférieur à tout moment. Les changements
+                            prennent effet immédiatement avec calcul au prorata.
+                        </p>
+                    </div>
+
+                    <div class="card fade-in" style="animation-delay: 0.1s;">
+                        <h3 style="margin-bottom: 1rem; font-size: 1.2rem;">Y a-t-il des frais cachés ?</h3>
+                        <p>
+                            Non. Le prix affiché est le prix final. Pas de frais de configuration, pas de coûts cachés.
+                            Vous payez uniquement pour le plan choisi.
+                        </p>
+                    </div>
+
+                    <div class="card fade-in" style="animation-delay: 0.2s;">
+                        <h3 style="margin-bottom: 1rem; font-size: 1.2rem;">Puis-je annuler à tout moment ?</h3>
+                        <p>
+                            Absolument. Vous pouvez annuler votre abonnement à tout moment depuis votre compte. Vous
+                            conservez l'accès jusqu'à la fin de votre période de facturation.
+                        </p>
+                    </div>
+
+                    <div class="card fade-in" style="animation-delay: 0.3s;">
+                        <h3 style="margin-bottom: 1rem; font-size: 1.2rem;">Offrez-vous un essai gratuit ?</h3>
+                        <p>
+                            Oui ! Profitez de 14 jours d'essai gratuit sur tous nos plans Business et Enterprise. Aucune
+                            carte bancaire requise pour commencer.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Ainterior Pro</h4>
+                <p style="color: var(--text-tertiary); margin-top: 1rem;">
+                    Solution d'IA de design d'intérieur pour professionnels.
+                </p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Produit</h4>
+                <ul class="footer-links">
+                    <li><a href="transform.html" class="footer-link">Transformer</a></li>
+                    <li><a href="pricing.html" class="footer-link">Tarification</a></li>
+                    <li><a href="index.html#features" class="footer-link">Fonctionnalités</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Légal</h4>
+                <ul class="footer-links">
+                    <li><a href="legal.html" class="footer-link">CGV</a></li>
+                    <li><a href="privacy.html" class="footer-link">Confidentialité</a></li>
+                    <li><a href="terms.html" class="footer-link">Conditions d'utilisation</a></li>
+                    <li><a href="mentions.html" class="footer-link">Mentions légales</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2024 Ainterior Pro. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script>
+        // Pricing Toggle
+        const monthlyBtn = document.getElementById('monthlyBtn');
+        const annualBtn = document.getElementById('annualBtn');
+        const priceAmounts = document.querySelectorAll('.pricing-amount');
+
+        const monthlyPrices = [99, 299];
+        const annualPrices = [79, 239]; // -20%
+
+        annualBtn.addEventListener('click', () => {
+            monthlyBtn.classList.remove('active');
+            annualBtn.classList.add('active');
+            priceAmounts.forEach((amount, index) => {
+                if (index < annualPrices.length) {
+                    amount.textContent = annualPrices[index];
+                }
+            });
+        });
+
+        monthlyBtn.addEventListener('click', () => {
+            annualBtn.classList.remove('active');
+            monthlyBtn.classList.add('active');
+            priceAmounts.forEach((amount, index) => {
+                if (index < monthlyPrices.length) {
+                    amount.textContent = monthlyPrices[index];
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

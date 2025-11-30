@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Transformez vos pièces vides en espaces meublés professionnels avec l'IA Ainterior Pro.">
+    <title>Transformer - Ainterior Pro</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Additional styles for transform page */
+        .upload-zone {
+            border: 2px dashed var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 4rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+        }
+
+        .upload-zone:hover,
+        .upload-zone.drag-over {
+            border-color: var(--accent-primary);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .upload-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.7;
+        }
+
+        .style-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .style-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 1.5rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .style-card:hover {
+            border-color: var(--border-strong);
+            transform: translateY(-2px);
+        }
+
+        .style-card.selected {
+            border-color: var(--accent-primary);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .style-icon {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 0.75rem;
+        }
+
+        .style-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .preview-container {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .preview-image {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .comparison-slider {
+            position: relative;
+            width: 100%;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .comparison-image {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .before-container,
+        .after-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .after-container {
+            clip-path: inset(0 50% 0 0);
+        }
+
+        .slider-handle {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-primary);
+            cursor: ew-resize;
+            transform: translateX(-50%);
+        }
+
+        .slider-handle::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: var(--accent-primary);
+            border-radius: 50%;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .slider-label {
+            position: absolute;
+            top: 1rem;
+            padding: 0.5rem 1rem;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .slider-label.before {
+            left: 1rem;
+        }
+
+        .slider-label.after {
+            right: 1rem;
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid var(--border-subtle);
+            border-top-color: var(--accent-primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Ainterior Pro</a>
+
+            <button class="nav-toggle" aria-label="Toggle navigation">
+                <span>☰</span>
+            </button>
+
+            <ul class="nav-links">
+                <li><a href="index.html#features" class="nav-link">Fonctionnalités</a></li>
+                <li><a href="transform.html" class="nav-link active">Transformer</a></li>
+                <li><a href="pricing.html" class="nav-link">Tarification</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+                <li><a href="#" class="nav-cta">Démarrer →</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main style="padding-top: 6rem; min-height: 100vh;">
+        <div class="container">
+            <div class="text-center mb-xl fade-in">
+                <h1>Transformez Vos Espaces</h1>
+                <p style="max-width: 700px; margin: 1rem auto 0; font-size: 1.1rem;">
+                    Uploadez une photo de pièce vide et obtenez un rendu meublé professionnel en quelques secondes.
+                </p>
+            </div>
+
+            <!-- Upload Section -->
+            <div id="uploadSection" class="section">
+                <div class="card fade-in" style="max-width: 800px; margin: 0 auto;">
+                    <h3 style="margin-bottom: 2rem;">1. Uploadez votre photo</h3>
+
+                    <div class="upload-zone" id="uploadZone">
+                        <div class="upload-icon">📸</div>
+                        <h4 style="margin-bottom: 0.5rem;">Cliquez ou glissez pour uploader</h4>
+                        <p style="color: var(--text-tertiary); font-size: 0.9rem;">
+                            JPG, PNG, HEIC • Maximum 10 MB
+                        </p>
+                        <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                    </div>
+
+                    <div id="imagePreview" class="hidden" style="margin-top: 2rem;">
+                        <div class="preview-container">
+                            <img id="previewImage" class="preview-image" alt="Preview">
+                        </div>
+                        <div style="margin-top: 1rem; display: flex; gap: 1rem; justify-content: center;">
+                            <button id="changeImageBtn" class="btn btn-secondary">
+                                Changer l'image
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Style Selection Section -->
+            <div id="styleSection" class="section hidden">
+                <div class="card fade-in" style="max-width: 900px; margin: 0 auto;">
+                    <h3 style="margin-bottom: 1.5rem;">2. Choisissez un style</h3>
+
+                    <div class="style-grid" id="styleGrid">
+                        <div class="style-card" data-style="modern">
+                            <span class="style-icon">🏢</span>
+                            <div class="style-name">Moderne</div>
+                        </div>
+
+                        <div class="style-card" data-style="scandinavian">
+                            <span class="style-icon">🌲</span>
+                            <div class="style-name">Scandinave</div>
+                        </div>
+
+                        <div class="style-card" data-style="industrial">
+                            <span class="style-icon">⚙️</span>
+                            <div class="style-name">Industriel</div>
+                        </div>
+
+                        <div class="style-card" data-style="minimalist">
+                            <span class="style-icon">⬜</span>
+                            <div class="style-name">Minimaliste</div>
+                        </div>
+
+                        <div class="style-card" data-style="bohemian">
+                            <span class="style-icon">🌺</span>
+                            <div class="style-name">Bohème</div>
+                        </div>
+
+                        <div class="style-card" data-style="classic">
+                            <span class="style-icon">👑</span>
+                            <div class="style-name">Classique</div>
+                        </div>
+
+                        <div class="style-card" data-style="luxury">
+                            <span class="style-icon">💎</span>
+                            <div class="style-name">Luxe</div>
+                        </div>
+
+                        <div class="style-card" data-style="contemporary">
+                            <span class="style-icon">✨</span>
+                            <div class="style-name">Contemporain</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem; text-align: center;">
+                        <button id="transformBtn" class="btn btn-primary" disabled>
+                            Transformer avec l'IA →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="resultsSection" class="section hidden">
+                <div class="card fade-in" style="max-width: 1000px; margin: 0 auto;">
+                    <h3 style="margin-bottom: 2rem;">Votre transformation</h3>
+
+                    <div class="comparison-slider" id="comparisonSlider">
+                        <img id="beforeImage" class="comparison-image" alt="Avant">
+
+                        <div class="after-container" id="afterContainer">
+                            <img id="afterImage" class="comparison-image" alt="Après">
+                        </div>
+
+                        <div class="slider-handle" id="sliderHandle"></div>
+
+                        <div class="slider-label before">Avant</div>
+                        <div class="slider-label after">Après</div>
+                    </div>
+
+                    <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                        <button id="downloadBtn" class="btn btn-primary">
+                            💾 Télécharger
+                        </button>
+                        <button id="newTransformBtn" class="btn btn-secondary">
+                            🔄 Nouvelle transformation
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loading-spinner"></div>
+        <p style="margin-top: 2rem; font-size: 1.1rem; color: var(--text-secondary);">
+            Transformation en cours...
+        </p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Ainterior Pro</h4>
+                <p style="color: var(--text-tertiary); margin-top: 1rem;">
+                    Solution d'IA de design d'intérieur pour professionnels.
+                </p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Produit</h4>
+                <ul class="footer-links">
+                    <li><a href="transform.html" class="footer-link">Transformer</a></li>
+                    <li><a href="pricing.html" class="footer-link">Tarification</a></li>
+                    <li><a href="index.html#features" class="footer-link">Fonctionnalités</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Légal</h4>
+                <ul class="footer-links">
+                    <li><a href="legal.html" class="footer-link">CGV</a></li>
+                    <li><a href="privacy.html" class="footer-link">Confidentialité</a></li>
+                    <li><a href="terms.html" class="footer-link">Conditions d'utilisation</a></li>
+                    <li><a href="mentions.html" class="footer-link">Mentions légales</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2024 Ainterior Pro. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script>
+        // Transform Page Logic
+        let uploadedImage = null;
+        let selectedStyle = null;
+
+        // Upload Zone
+        const uploadZone = document.getElementById('uploadZone');
+        const fileInput = document.getElementById('fileInput');
+        const imagePreview = document.getElementById('imagePreview');
+        const previewImage = document.getElementById('previewImage');
+        const changeImageBtn = document.getElementById('changeImageBtn');
+        const styleSection = document.getElementById('styleSection');
+
+        uploadZone.addEventListener('click', () => fileInput.click());
+
+        uploadZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadZone.classList.add('drag-over');
+        });
+
+        uploadZone.addEventListener('dragleave', () => {
+            uploadZone.classList.remove('drag-over');
+        });
+
+        uploadZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadZone.classList.remove('drag-over');
+            const file = e.dataTransfer.files[0];
+            if (file && file.type.startsWith('image/')) {
+                handleImageUpload(file);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                handleImageUpload(file);
+            }
+        });
+
+        changeImageBtn.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        function handleImageUpload(file) {
+            if (file.size > 10 * 1024 * 1024) {
+                alert('Fichier trop volumineux (max 10 MB)');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                uploadedImage = e.target.result;
+                previewImage.src = uploadedImage;
+                uploadZone.style.display = 'none';
+                imagePreview.classList.remove('hidden');
+                styleSection.classList.remove('hidden');
+                styleSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Style Selection
+        const styleCards = document.querySelectorAll('.style-card');
+        const transformBtn = document.getElementById('transformBtn');
+
+        styleCards.forEach(card => {
+            card.addEventListener('click', () => {
+                styleCards.forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                selectedStyle = card.dataset.style;
+                transformBtn.disabled = false;
+            });
+        });
+
+        // Transform
+        transformBtn.addEventListener('click', async () => {
+            if (!uploadedImage || !selectedStyle) return;
+
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            loadingOverlay.classList.remove('hidden');
+
+            // Simulate API call (2.5 seconds)
+            await new Promise(resolve => setTimeout(resolve, 2500));
+
+            // Show results
+            document.getElementById('beforeImage').src = uploadedImage;
+            document.getElementById('afterImage').src = uploadedImage;
+
+            // Apply CSS filter to simulate transformation
+            const filterMap = {
+                modern: 'saturate(0.9) contrast(1.1) brightness(1.05)',
+                scandinavian: 'saturate(1.2) brightness(1.1) hue-rotate(5deg)',
+                industrial: 'saturate(0.7) contrast(1.2) sepia(0.1)',
+                minimalist: 'saturate(0.8) brightness(1.1) contrast(0.95)',
+                bohemian: 'saturate(1.4) brightness(1.05) hue-rotate(10deg)',
+                classic: 'saturate(1.1) contrast(1.05) brightness(0.98)',
+                luxury: 'saturate(1.2) contrast(1.15) brightness(0.95) hue-rotate(-5deg)',
+                contemporary: 'saturate(1.1) contrast(1.1) brightness(1.08)'
+            };
+
+            document.getElementById('afterImage').style.filter = filterMap[selectedStyle] || 'none';
+
+            loadingOverlay.classList.add('hidden');
+            document.getElementById('resultsSection').classList.remove('hidden');
+            document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+
+            // Init slider
+            initComparisonSlider();
+        });
+
+        // Comparison Slider
+        function initComparisonSlider() {
+            const slider = document.getElementById('comparisonSlider');
+            const handle = document.getElementById('sliderHandle');
+            const afterContainer = document.getElementById('afterContainer');
+            let isDragging = false;
+
+            function updateSlider(clientX) {
+                const rect = slider.getBoundingClientRect();
+                let position = ((clientX - rect.left) / rect.width) * 100;
+                position = Math.max(0, Math.min(100, position));
+
+                handle.style.left = position + '%';
+                afterContainer.style.clipPath = `inset(0 ${100 - position}% 0 0)`;
+            }
+
+            handle.addEventListener('mousedown', () => isDragging = true);
+            document.addEventListener('mouseup', () => isDragging = false);
+            document.addEventListener('mousemove', (e) => {
+                if (isDragging) updateSlider(e.clientX);
+            });
+
+            // Touch support
+            handle.addEventListener('touchstart', () => isDragging = true);
+            document.addEventListener('touchend', () => isDragging = false);
+            document.addEventListener('touchmove', (e) => {
+                if (isDragging) updateSlider(e.touches[0].clientX);
+            });
+
+            slider.addEventListener('click', (e) => {
+                if (!handle.contains(e.target)) {
+                    updateSlider(e.clientX);
+                }
+            });
+        }
+
+        // Download
+        document.getElementById('downloadBtn')?.addEventListener('click', () => {
+            const link = document.createElement('a');
+            link.href = uploadedImage;
+            link.download = `ainterior-pro-${selectedStyle}-${Date.now()}.jpg`;
+            link.click();
+        });
+
+        // New Transform
+        document.getElementById('newTransformBtn')?.addEventListener('click', () => {
+            document.getElementById('resultsSection').classList.add('hidden');
+            uploadZone.style.display = 'block';
+            imagePreview.classList.add('hidden');
+            styleSection.classList.add('hidden');
+            styleCards.forEach(c => c.classList.remove('selected'));
+            transformBtn.disabled = true;
+            uploadedImage = null;
+            selectedStyle = null;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+
+</html>
